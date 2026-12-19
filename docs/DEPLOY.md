@@ -17,6 +17,19 @@ One small instance is enough. In the load test, 20 people saving once a second u
 | `SETUP_CODE` | Code needed once, to create the first admin. If unset, a random one is printed in the log at first start. | random |
 | `TRUST_PROXY` | Set to `1` when a platform's HTTPS proxy sits in front (true for every option below). Makes cookies secure-only and reads the real visitor address. | off |
 
+## Quickest: one click on Render
+
+The repository includes `render.yaml`, which describes everything Render needs (the service, a 1 GB disk at `/data`, a generated setup code).
+
+1. Make the repository public, or connect your GitHub account to Render so it can read a private one.
+2. Open `https://render.com/deploy?repo=https://github.com/awadhwa11/wisconsin-tech-consulting` and sign in to Render.
+3. Confirm the plan and click **Apply**. The first build takes a few minutes.
+4. In the service's **Environment** tab, copy the value of `SETUP_CODE`.
+5. Open the service's `onrender.com` address, enter the setup code, and create the first admin account.
+6. Add teammates under **Team and activity** and send each one their sign-in link.
+
+That address is the link the team bookmarks. A custom domain can be added in Render's settings. `render.yaml` follows Render's published blueprint format but has not been run against a live Render account from here, so check the plan and disk on the confirmation screen.
+
 ## Option A: a managed host with a volume (least upkeep)
 
 Any host that runs a Dockerfile and offers a persistent volume works: Fly.io, Render, Railway and similar. The steps are the same everywhere:

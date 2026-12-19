@@ -34,7 +34,7 @@ Start it on any computer with Node 22.13 or newer (no packages to install):
 node server/server.js
 ```
 
-Then open http://localhost:8787. The first start prints a setup code; use it to create the first admin account. To put it online for the team, see **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+Then open http://localhost:8787. The first start prints a setup code; use it to create the first admin account. To put it online for the team in a few clicks, see **[docs/DEPLOY.md](docs/DEPLOY.md)**. Making this repository public shares the code only; the team's data always stays behind sign-in on your own server.
 
 **Single-user demo (no server).** Double-click `index.html`, or open the GitHub Pages link if this repository has Pages turned on. Everything works, but data stays in that one browser. Good for trying it out with **Explore with sample data** and for showing it to someone. Not for team use.
 

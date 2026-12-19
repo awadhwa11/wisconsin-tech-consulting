@@ -1,0 +1,18 @@
+# One-click setup on Render (render.com): one small web service plus a 1 GB disk for the database.
+# Open https://render.com/deploy?repo=https://github.com/awadhwa11/wisconsin-tech-consulting
+services:
+  - type: web
+    name: fund-ops-toolkit
+    runtime: docker
+    plan: starter            # the free plan has no persistent disk, so data would be wiped on restart
+    numInstances: 1          # keep at one: the database is a single file
+    healthCheckPath: /healthz
+    disk:
+      name: fund-ops-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: SETUP_CODE      # generated for you; read it under Environment, then use it once to create the first admin
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
