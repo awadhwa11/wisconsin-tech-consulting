@@ -1,0 +1,5 @@
+data/
+node_modules/
+site-report.csv
+tests/out.xlsx
+.DS_Store

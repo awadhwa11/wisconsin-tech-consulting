@@ -1,0 +1,12 @@
+services:
+  fund-ops:
+    build: .
+    restart: unless-stopped
+    ports: ["8787:8787"]
+    environment:
+      SETUP_CODE: "change-me-before-first-start"   # used once, to create the first admin
+      TRUST_PROXY: "1"
+    volumes:
+      - fund-ops-data:/data
+volumes:
+  fund-ops-data:

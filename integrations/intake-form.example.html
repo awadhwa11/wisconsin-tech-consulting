@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit your company to Sample Venture Fund</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#242527}label{display:block;margin:18px 0 6px;font-weight:600}input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfc8c5;border-radius:6px;font:inherit}button{margin-top:24px;padding:12px 20px;border:0;border-radius:6px;background:#8c1414;color:#fff;font:inherit;font-weight:600;cursor:pointer}p.small{color:#62605f;font-size:14px}</style></head>
+<body><h1>Tell us about your company</h1>
+<p>Sample Venture Fund reviews every submission. We follow up when a company appears to be a match for the fund.</p>
+<form id="f"><label for="name">Your name</label><input id="name" required><label for="email">Your email</label><input id="email" type="email" required><label for="company">Company name</label><input id="company" required>
+<label for="c0">Where is the company headquartered, and how many of your team are in Wisconsin?</label><textarea id="c0" rows="2" required data-label="Based in Wisconsin"></textarea>
+<label for="c1">What stage is the company at today (pre-seed, seed, Series A), and do you have revenue or pilots?</label><textarea id="c1" rows="2" required data-label="Stage of company"></textarea>
+<label for="c2">How much are you raising in this round, on what terms, and how much is committed so far?</label><textarea id="c2" rows="2" required data-label="Size and terms of the round"></textarea>
+<label for="c3">What does the company build, and for which customers?</label><textarea id="c3" rows="2" required data-label="Sector and product"></textarea>
+<label for="c4">Who is on the founding team, and is everyone working on the company full time?</label><textarea id="c4" rows="2" required data-label="Founding team"></textarea>
+<label for="more">Anything else we should know</label><textarea id="more" rows="3"></textarea>
+<button>Send to Sample Venture Fund</button><p class="small">This opens your email app with your answers filled in. Press send there to submit.</p></form>
+<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};var b='Name: '+g('name')+'\nEmail: '+g('email')+'\nCompany: '+g('company')+'\n';document.querySelectorAll('textarea[data-label]').forEach(function(t){b+='\n'+t.dataset.label+': '+t.value.trim()+'\n'});if(g('more'))b+='\nMore: '+g('more');location.href='mailto:deals%40samplefund.example?subject='+encodeURIComponent('Investment request: '+g('company'))+'&body='+encodeURIComponent(b)});</script>
+</body></html>
